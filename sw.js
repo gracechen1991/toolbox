@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toolbox-v9';
+const CACHE_NAME = 'toolbox-v11';
 const ASSETS = [
     './',
     './index.html',
@@ -8,11 +8,15 @@ const ASSETS = [
     './pages/counter.html',
     './pages/hex-ascii.html',
     './pages/qrcode.html',
+    './pages/converter.html',
+    './pages/notes.html',
     './js/stopwatch.js',
     './js/timer.js',
     './js/counter.js',
     './js/hex-ascii.js',
     './js/qrcode.js',
+    './js/converter.js',
+    './js/notes.js',
     './js/version.js'
 ];
 
@@ -32,9 +36,24 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-    e.respondWith(
-        caches.match(e.request).then((response) =>
-            response || fetch(e.request).catch(() => caches.match('./index.html'))
-        )
-    );
+    const url = new URL(e.request.url);
+    const isJsOrCss = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+
+    if (isJsOrCss) {
+        e.respondWith(
+            fetch(e.request)
+                .then((response) => {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+                    return response;
+                })
+                .catch(() => caches.match(e.request))
+        );
+    } else {
+        e.respondWith(
+            caches.match(e.request).then((response) =>
+                response || fetch(e.request).catch(() => caches.match('./index.html'))
+            )
+        );
+    }
 });

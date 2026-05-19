@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>进制转换 - 工具箱</title>
+    <link rel="stylesheet" href="../css/style.css?v=10">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <a href="../index.html" class="back-btn">←</a>
+            <h2>🔢 进制转换</h2>
+        </header>
+
+        <div class="card">
+            <div class="input-group">
+                <label>输入数值</label>
+                <input type="text" class="input" id="inputValue" placeholder="输入数值...">
+            </div>
+            <div class="input-group">
+                <label>输入进制</label>
+                <select class="input" id="inputBase">
+                    <option value="2">二进制 (BIN)</option>
+                    <option value="8">八进制 (OCT)</option>
+                    <option value="10" selected>十进制 (DEC)</option>
+                    <option value="16">十六进制 (HEX)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+            <h3 style="margin-bottom: 12px; color: var(--text-secondary);">转换结果</h3>
+            <div class="list">
+                <div class="list-item">
+                    <span class="list-item-title">二进制 (BIN)</span>
+                    <span class="list-item-meta" id="resultBin">-</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title">八进制 (OCT)</span>
+                    <span class="list-item-meta" id="resultOct">-</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title">十进制 (DEC)</span>
+                    <span class="list-item-meta" id="resultDec">-</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title">十六进制 (HEX)</span>
+                    <span class="list-item-meta" id="resultHex">-</span>
+                </div>
+            </div>
+            <div class="btn-group" style="margin-top: 12px;">
+                <button class="btn btn-outline" id="copyBinBtn">复制 BIN</button>
+                <button class="btn btn-outline" id="copyOctBtn">复制 OCT</button>
+                <button class="btn btn-outline" id="copyDecBtn">复制 DEC</button>
+                <button class="btn btn-outline" id="copyHexBtn">复制 HEX</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="../js/converter.js"></script>
+</body>
+</html>

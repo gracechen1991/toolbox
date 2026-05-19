@@ -60,10 +60,11 @@ tools/
 
 访问地址：`https://gracechen-code.github.io/toolbox/`
 
-### 推送命令
+### 部署流程
 
 ```bash
 cd tools
+./update-version.sh      # 更新版本号（V1.0.X，X 为提交次数）
 git add .
 git commit -m "提交说明"
 git push origin main
